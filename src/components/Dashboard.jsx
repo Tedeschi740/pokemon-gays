@@ -33,7 +33,8 @@ const Dashboard = () => {
                 </div>
                 <div className="glass-panel" style={{ padding: '1rem' }}>
                     <h4>Inventory</h4>
-                    <p>Balls: {inventory.pokeballs + inventory.greatballs + inventory.ultraballs}</p>
+                    <p>Pokéballs: {inventory.pokeballs}</p>
+                    <p style={{ opacity: 0.5, fontSize: '0.8rem' }}>Recharge at 0</p>
                 </div>
             </div>
 

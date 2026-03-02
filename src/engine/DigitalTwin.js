@@ -14,7 +14,7 @@ export const useDigitalTwin = create((set, get) => ({
         nextLevelXP: 100,
     },
     inventory: {
-        pokeballs: 10,
+        pokeballs: 20,
         greatballs: 5,
         ultraballs: 2,
         specialItems: [],
@@ -71,8 +71,29 @@ export const useDigitalTwin = create((set, get) => ({
      * Handles the capture attempt logic.
      */
     attemptCapture: (ballType) => {
-        const { activeEncounter, logEvent } = get();
+        const { activeEncounter, logEvent, inventory } = get();
         if (!activeEncounter) return;
+
+        // Decrement Pokéballs
+        let newPokeballs = inventory.pokeballs - 1;
+        let recharged = false;
+
+        // Auto-recharge logic
+        if (newPokeballs <= 0) {
+            newPokeballs = 20; // Recharge to 20
+            recharged = true;
+        }
+
+        set((state) => ({
+            inventory: {
+                ...state.inventory,
+                pokeballs: newPokeballs
+            }
+        }));
+
+        if (recharged) {
+            logEvent('inventario_ricaricato', { amount: 20 });
+        }
 
         const success = Math.random() < activeEncounter.catchRate;
 

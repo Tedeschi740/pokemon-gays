@@ -77,7 +77,7 @@ const Background = () => {
 };
 
 const CaptureScene = () => {
-    const { activeEncounter, activeMap, attemptCapture, clearEncounter, nextEncounter } = useDigitalTwin();
+    const { activeEncounter, activeMap, attemptCapture, clearEncounter, nextEncounter, inventory } = useDigitalTwin();
     const [launchState, setLaunchState] = useState('idle'); // idle, launching, result
     const [isCaught, setIsCaught] = useState(null);
 
@@ -129,7 +129,8 @@ const CaptureScene = () => {
                 <div style={{ pointerEvents: 'auto', display: 'inline-block' }}>
                     {launchState === 'idle' && (
                         <div className="glass-panel" style={{ padding: '1rem 2rem' }}>
-                            <h2 className="neon-text" style={{ marginBottom: '1rem' }}>{activeEncounter.species} selvatico!</h2>
+                            <h2 className="neon-text" style={{ marginBottom: '0.5rem' }}>{activeEncounter.species} selvatico!</h2>
+                            <p style={{ fontSize: '0.9rem', marginBottom: '1rem', opacity: 0.8 }}>Pokéball rimaste: <span style={{ color: 'var(--accent)', fontWeight: 'bold' }}>{inventory.pokeballs}</span></p>
                             <button className="btn-primary" onClick={handleLaunch}>Lancia Pokéball</button>
                             <button className="btn-primary" style={{ background: 'transparent', border: '1px solid white', marginLeft: '1rem' }} onClick={handleExit}>Fuggi</button>
                         </div>
